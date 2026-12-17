@@ -5372,8 +5372,6 @@
 
         return '<tr><td class="matrix-col-no">' + (idx + 1) + '</td><td class="matrix-col-name">' + escapePlanHtml_(u.name) + '</td>' + cells + '</tr>';
       }).join('');
-
-      wrap.innerHTML = '<table class="matrix-table"><thead>' + headMonths + headDates + headDays + '</thead><tbody>' + rowsHtml + sumWfo + sumWfh + sumOff + '</tbody></table>';
     }
 
     // Panggil otomatis setiap kali halaman Kehadiran selesai dirender
