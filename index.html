@@ -550,7 +550,7 @@
     .task-table tbody tr { cursor: pointer; transition: background 0.12s ease; }
     .task-table tbody tr:hover { background: var(--surface-muted); }
     .task-name-cell { font-weight: 600; color: var(--text); min-width: 170px; word-break: break-word; }
-    .task-desc-cell { color: var(--text-secondary); max-width: 260px; font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .task-desc-cell { color: var(--text-secondary); max-width: 260px; font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2;-webkit-box-orient: vertical; overflow: hidden; }
     .deadline-cell { white-space: nowrap; font-size: 12.5px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
     .deadline-overdue { color: var(--prio-urgent); font-weight: 600; }
 
@@ -1328,26 +1328,6 @@
     })(window);
 
     /* 2. STORE MODULE */
-      var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwRnDExHvh9yxhTnnARe1Cs8eaVPVAdwwPg6HeKWZ5T2Ji8DEjGGUKnkmE7wwksnoQkqw/exec';
-      var isGasEnv = Boolean(GAS_API_URL); // Aktif juga saat di-host di luar GAS
-
-      function callGasApi(action, params, onSuccess, onFailure) {
-        var body = Object.assign({ action: action }, params || {});
-        fetch(GAS_API_URL, {
-          method: 'POST',
-          // Wajib pakai text/plain agar browser tidak mengirim preflight OPTIONS (CORS)
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(body)
-        })
-          .then(function (r) { return r.json(); })
-          .then(function (res) {
-            if (typeof onSuccess === 'function') onSuccess(res);
-          })
-          .catch(function (err) {
-            if (typeof onFailure === 'function') onFailure(err);
-          });
-      }
-
     (function (global) {
       'use strict';
 
@@ -1572,7 +1552,7 @@
             console.error('Sync error:', err);
           }
         );
-
+      }
       function fetchServerState(onComplete) {
         if (!isGasEnv) {
           setSyncIndicator('💾 Mode Lokal');
@@ -2370,7 +2350,7 @@
         isOverdue: isOverdue,
         esc: esc
       };
-    }(window);
+    })(window);
 
 /* 3. VIEWS MODULE */
     (function (global) {
