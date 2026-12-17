@@ -2398,6 +2398,26 @@
         if (note !== undefined) target.presenceNote = note.trim();
         target.presenceUpdatedAt = nowIsoMinute();
         saveState();
+
+        // Sinkronkan juga ke matriks kehadiran tanggal hari ini
+        if (typeof toYmd_ === 'function' && typeof attendanceOverridesMap !== 'undefined') {
+          var todayStr = toYmd_(new Date());
+          var mtxKey = todayStr + '__' + target.id;
+          var mtxPayload = {
+            key: mtxKey,
+            date: todayStr,
+            userId: target.id,
+            userName: target.name,
+            status: presenceId,
+            updatedAt: new Date().toISOString()
+          };
+          attendanceOverridesMap[mtxKey] = mtxPayload;
+          if (typeof saveLocalOverrides_ === 'function') saveLocalOverrides_(attendanceOverridesMap);
+          if (typeof callPlanApi_ === 'function') {
+            callPlanApi_('saveAttendanceOverride', { payload: mtxPayload });
+          }
+          if (typeof renderTeamPresenceMatrix === 'function') renderTeamPresenceMatrix();
+        }
         return { ok: true, user: target };
       }
 
@@ -2878,14 +2898,21 @@
             }).join('') +
             '</div>';
 
+        var todayObj = new Date();
+        var todayYmd = (typeof toYmd_ === 'function') ? toYmd_(todayObj) : todayObj.toISOString().slice(0, 10);
+
         var presenceListHtml = users.map(function (u) {
           var canEditThis = canEditOthersPresence || u.id === me.id;
+          var currentStatus = (typeof resolveCellStatus_ === 'function')
+            ? resolveCellStatus_(u, todayYmd, todayObj)
+            : u.presence;
+
           return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 4px;border-bottom:1px solid var(--divider);' + (canEditThis ? 'cursor:pointer;' : '') + '" ' + (canEditThis ? 'data-open-user-presence="' + S.esc(u.id) + '" title="Klik untuk ubah status kehadiran ' + S.esc(u.name) + '"' : '') + '>' +
             '<div style="display:flex;align-items:center;gap:9px;min-width:0;">' +
               renderAvatar(u, false) +
               '<div style="min-width:0;"><div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + S.esc(u.name) + '</div><div style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + S.esc(u.presenceNote || u.team) + '</div></div>' +
             '</div>' +
-            renderPresenceBadge(u.presence) +
+            renderPresenceBadge(currentStatus) +
           '</div>';
         }).join('');
 
@@ -5293,7 +5320,9 @@
       attendanceOverridesMap[key] = payload;
       saveLocalOverrides_(attendanceOverridesMap);
       renderTeamPresenceMatrix();
-
+      if (dateStr === toYmd_(new Date()) && window.KarajoStore && typeof KarajoStore.updateUserPresence === 'function') {
+        KarajoStore.updateUserPresence(userId, newStatus);
+      }
       if (typeof callPlanApi_ === 'function') {
         callPlanApi_('saveAttendanceOverride', { payload: payload });
       }
