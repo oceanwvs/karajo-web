@@ -901,6 +901,195 @@
         align-items: flex-start;
       }
     }
+    /* === MATRIKS STATUS KEHADIRAN TIM === */
+    .matrix-card {
+      background: var(--surface, #161b2c);
+      border: 1px solid var(--border, #262e45);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .matrix-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .matrix-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .matrix-subtitle {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--text-secondary, #94a3b8);
+    }
+    .matrix-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .matrix-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border, #2d3652);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .matrix-toggle button {
+      padding: 6px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary, #94a3b8);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .matrix-toggle button.active {
+      background: var(--primary, #6d5dfc);
+      color: #fff;
+    }
+    .matrix-nav-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border, #2d3652);
+      background: var(--surface-muted, #0f1423);
+      color: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .matrix-nav-btn:hover {
+      border-color: var(--primary, #6d5dfc);
+    }
+    .matrix-period-label {
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 130px;
+      text-align: center;
+    }
+    .matrix-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border, #262e45);
+      border-radius: 12px;
+    }
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      min-width: 720px;
+    }
+    .matrix-table th,
+    .matrix-table td {
+      border: 1px solid var(--border, #262e45);
+      padding: 6px 4px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .matrix-table thead th {
+      background: var(--surface-muted, #0f1423);
+      color: var(--text-secondary, #94a3b8);
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .matrix-col-no {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      min-width: 36px;
+      width: 36px;
+      background: var(--surface, #161b2c);
+    }
+    .matrix-col-name {
+      position: sticky;
+      left: 36px;
+      z-index: 3;
+      min-width: 185px;
+      max-width: 210px;
+      text-align: left !important;
+      padding-left: 10px !important;
+      background: var(--surface, #161b2c);
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .matrix-table thead .matrix-col-no,
+    .matrix-table thead .matrix-col-name {
+      z-index: 5;
+      background: var(--surface-muted, #0f1423);
+    }
+    .matrix-day-off {
+      color: #fb7185 !important;
+    }
+    .matrix-day-today {
+      background: rgba(109, 93, 252, 0.18) !important;
+      color: #c4b5fd !important;
+    }
+    .matrix-cell {
+      min-width: 56px;
+      padding: 0 !important;
+    }
+    .matrix-cell-select {
+      width: 100%;
+      min-width: 56px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      text-align-last: center;
+      padding: 7px 2px;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .matrix-cell-select:disabled {
+      cursor: default;
+      opacity: 0.9;
+    }
+    .matrix-cell-select option {
+      background: #161b2c;
+      color: #f8fafc;
+    }
+    /* Warna status menyesuaikan tema gelap/terang */
+    .mc-OFF  { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
+    .mc-WFO  { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+    .mc-WFH  { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+    .mc-DL   { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .mc-WFB  { background: rgba(168, 85, 247, 0.2); color: #c084fc; }
+    .mc-Cuti { background: rgba(236, 72, 153, 0.2); color: #f472b6; }
+    .mc-LP   { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+    .matrix-summary td {
+      background: var(--surface-muted, #0f1423);
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--text-secondary, #94a3b8);
+    }
+    .matrix-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: var(--text-secondary, #94a3b8);
+    }
+    .matrix-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .matrix-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
   </style>
 </head>
 <body>
@@ -2999,6 +3188,23 @@
         var canEditOthers = S.canManageAllPresence(me);
         var filterPres = uiState.presenceFilter || 'all';
         var shownUsers = filterPres === 'all' ? users : users.filter(function (u) { return u.presence === filterPres; });
+        
+        window.__karajoMatrixCtx = {
+          users: users.map(function (u) {
+            return { id: u.id, name: u.name, presence: u.presence || 'WFO' };
+          }),
+          me: { id: me.id, name: me.name },
+          canEditOthers: !!canEditOthers
+        };
+        window.__karajoPlanAuth = {
+          userId: me.id,
+          userName: me.name,
+          canEditOthers: !!canEditOthers
+        };
+        setTimeout(function () {
+          if (typeof renderTeamPresenceMatrix === 'function') renderTeamPresenceMatrix();
+          if (typeof renderAttendancePlans === 'function') renderAttendancePlans();
+        }, 0);
 
         return (
           '<div class="alert-box alert-info"><span>ℹ️</span><div><strong>Mode Status Kehadiran (Tanpa Absensi)</strong> — Tidak ada pencatatan jam masuk/pulang. ' +
@@ -3007,7 +3213,7 @@
               : 'Setiap akun memperbarui status kehadirannya sendiri, dan seluruh anggota tim dapat melihat status rekan kerja secara transparan.') +
           '</div></div>' +
           '<div class="card">' +
-            '<div class="card-header"><div><h2 class="card-title">Perbarui Status Kehadiran Akun Saya (' + S.esc(me.name) + ')</h2><p class="card-subtitle">Terakhir diperbarui: ' + S.esc(S.formatDeadline(me.presenceUpdatedAt)) + '</p></div>' + renderPresenceBadge(me.presence) + '</div>' +
+            '<div class="card-header"><div><h2 class="card-title">Perbarui Status Kehadiran Saya (' + S.esc(me.name) + ')</h2><p class="card-subtitle">Terakhir diperbarui: ' + S.esc(S.formatDeadline(me.presenceUpdatedAt)) + '</p></div>' + renderPresenceBadge(me.presence) + '</div>' +
             '<div class="presence-selector-grid">' +
               D.PRESENCE_OPTIONS.map(function (opt) {
                 return '<button type="button" class="presence-choice ' + (me.presence === opt.id ? 'active' : '') + '" data-set-own-presence="' + opt.id + '">' +
@@ -3037,7 +3243,11 @@
             '<div class="plan-form-grid">' +
               '<div class="plan-field">' +
                 '<label for="planMember">Anggota</label>' +
-                '<input id="planMember" class="plan-input" type="text" placeholder="Nama anggota" value="' + S.esc(me.name) + '" required>' +
+                '<select id="planMember" class="plan-select" required>' +
+                  (canEditOthers ? users : [me]).map(function (u) {
+                    return '<option value="' + S.esc(u.name) + '" data-userid="' + S.esc(u.id) + '"' + (u.id === me.id ? ' selected' : '') + '>' + S.esc(u.name) + '</option>';
+                  }).join('') +
+                '</select>' +
               '</div>' +
               '<div class="plan-field">' +
                 '<label for="planStatus">Status</label>' +
@@ -3068,32 +3278,35 @@
             '<div class="plan-empty">Memuat rencana kehadiran...</div>' +
           '</div>' +
         '</section>' +
-          '<div class="card">' +
-            '<div class="card-header" style="flex-wrap:wrap;"><div><h2 class="card-title">Status Kehadiran Tim (' + shownUsers.length + ')</h2><p class="card-subtitle">' + (canEditOthers ? 'Klik "Ubah Kehadiran" pada kartu anggota untuk memperbarui status & catatan' : 'Klik filter untuk menyaring berdasarkan lokasi kerja') + '</p></div>' +
-              '<div style="display:flex;flex-wrap:wrap;gap:6px;"><button type="button" class="btn btn-sm ' + (filterPres === 'all' ? 'btn-primary' : 'btn-secondary') + '" data-pres-filter="all">Semua (' + users.length + ')</button>' +
-                D.PRESENCE_OPTIONS.map(function (opt) {
-                  var cnt = users.filter(function (u) { return u.presence === opt.id; }).length;
-                  return '<button type="button" class="btn btn-sm ' + (filterPres === opt.id ? 'btn-primary' : 'btn-secondary') + '" data-pres-filter="' + opt.id + '">' + opt.id + ' (' + cnt + ')</button>';
-                }).join('') +
-              '</div>' +
-            '</div>' +
-            '<div class="team-presence-grid">' +
-              shownUsers.map(function (u) {
-                var activeCount = state.tasks.filter(function (t) { return (t.picIds || []).indexOf(u.id) !== -1 && t.status !== 'selesai' && t.status !== 'batal'; }).length;
-                var canEditThis = canEditOthers || u.id === me.id;
-                return '<div class="member-card">' +
-                  '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
-                    '<div style="display:flex;align-items:center;gap:10px;min-width:0;">' + renderAvatar(u, true) + '<div style="min-width:0;"><div style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + S.esc(u.name) + (u.id === me.id ? ' <span style="color:var(--primary);font-size:11px;">(Saya)</span>' : '') + '</div><div style="font-size:12px;color:var(--text-muted);">' + S.esc(D.ROLES[u.role].label) + ' • ' + S.esc(u.team) + '</div></div></div>' +
-                    renderPresenceBadge(u.presence) +
-                  '</div>' +
-                  '<div style="font-size:12.5px;color:var(--text-secondary);background:var(--surface-muted);padding:8px 10px;border-radius:10px;">' + S.esc(u.presenceNote || 'Tidak ada catatan tambahan.') + '</div>' +
-                  '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--text-muted);"><span>Beban aktif: <strong>' + activeCount + ' tugas</strong></span><span>Update: ' + S.esc((u.presenceUpdatedAt || '').slice(11, 16) || '-') + '</span></div>' +
-                  (canEditThis ? '<button type="button" class="btn btn-secondary btn-sm" data-open-user-presence="' + S.esc(u.id) + '" style="width:100%;">Ubah Kehadiran</button>' : '') +
-                '</div>';
-              }).join('') +
-            '</div>' +
-          '</div>'
-        );
+        'div class="matrix-card" id="teamPresenceMatrixCard">' +
+         '<div class="matrix-toolbar">' +
+           '<div>' +
+            '<h2 class="matrix-title">Status Kehadiran Tim (' + users.length + ')</h2>' +
+            '<p class="matrix-subtitle">Klik langsung sel status untuk mengubah kehadiran per tanggal. Weekend &amp; libur nasional otomatis OFF.</p>' +
+           '</div>' +
+           '<div class="matrix-controls">' +
+             '<div class="matrix-toggle">' +
+               '<button type="button" id="mtxModeWeek" class="active" onclick="setMatrixMode(\'week\')">Mingguan</button>' +
+               '<button type="button" id="mtxModeMonth" onclick="setMatrixMode(\'month\')">Bulanan</button>' +
+             '</div>' +
+             '<button type="button" class="matrix-nav-btn" onclick="shiftMatrixPeriod(-1)">&#9664;</button>' +
+             '<span class="matrix-period-label" id="matrixPeriodLabel">-</span>' +
+             '<button type="button" class="matrix-nav-btn" onclick="shiftMatrixPeriod(1)">&#9654;</button>' +
+             '<button type="button" class="matrix-nav-btn" onclick="resetMatrixToday()">Hari Ini</button>' +
+           '</div>' +
+         '</div>' +
+         '<div class="matrix-scroll" id="teamPresenceMatrixWrap"></div>' +
+         '<div class="matrix-legend">' +
+           '<span class="matrix-legend-item"><i class="matrix-dot mc-WFO"></i>WFO</span>' +
+           '<span class="matrix-legend-item"><i class="matrix-dot mc-WFH"></i>WFH</span>' +
+           '<span class="matrix-legend-item"><i class="matrix-dot mc-DL"></i>DL / ST</span>' +
+           '<span class="matrix-legend-item"><i class="matrix-dot mc-WFB"></i>WFB</span>' +
+           '<span class="matrix-legend-item"><i class="matrix-dot mc-Cuti"></i>Cuti</span>' +
+           '<span class="matrix-legend-item"><i class="matrix-dot mc-LP"></i>LP</span>' +
+           '<span class="matrix-legend-item"><i class="matrix-dot mc-OFF"></i>OFF (Weekend / Libur)</span>' +
+         '</div>' +
+        '</div>'
+       );
       }
 
       function renderMonitoring() {
@@ -4908,6 +5121,241 @@
         memberEl.value = getCurrentUserLabel_();
       }
       fetchAttendancePlans();
+    });
+    
+    /* === 10. MATRIKS STATUS KEHADIRAN TIM (MINGGUAN & BULANAN) === */
+    var OVERRIDES_LOCAL_KEY = 'karajo_attendance_overrides_v1';
+    var attendanceOverridesMap = loadLocalOverrides_();
+    var matrixMode = 'week'; // 'week' | 'month'
+    var matrixAnchorDate = new Date();
+
+    // Daftar libur nasional tetap (tambahkan tanggal cuti bersama / hari besar keagamaan sesuai SKB)
+    var ID_HOLIDAYS = {
+      '2026-01-01': 'Tahun Baru Masehi',
+      '2026-05-01': 'Hari Buruh Internasional',
+      '2026-06-01': 'Hari Lahir Pancasila',
+      '2026-08-17': 'Hari Kemerdekaan RI',
+      '2026-12-25': 'Hari Raya Natal',
+      '2027-01-01': 'Tahun Baru Masehi'
+    };
+
+    var MATRIX_STATUSES = ['WFO', 'WFH', 'DL', 'WFB', 'Cuti', 'LP', 'OFF'];
+    var DAY_INITIALS = ['M', 'S', 'S', 'R', 'K', 'J', 'S'];
+    var MONTH_NAMES_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+    function toYmd_(d) {
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, '0');
+      var day = String(d.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + day;
+    }
+
+    function loadLocalOverrides_() {
+      try {
+        var raw = localStorage.getItem(OVERRIDES_LOCAL_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveLocalOverrides_(map) {
+      try {
+        localStorage.setItem(OVERRIDES_LOCAL_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function isHolidayOrWeekend_(d, ymd) {
+      var dow = d.getDay(); // 0=Minggu, 6=Sabtu
+      return dow === 0 || dow === 6 || !!ID_HOLIDAYS[ymd];
+    }
+
+    function getMatrixDates_() {
+      var dates = [];
+      var anchor = new Date(matrixAnchorDate.getFullYear(), matrixAnchorDate.getMonth(), matrixAnchorDate.getDate());
+
+      if (matrixMode === 'week') {
+        var day = anchor.getDay();
+        var diffToMon = (day === 0 ? -6 : 1 - day);
+        var start = new Date(anchor);
+        start.setDate(anchor.getDate() + diffToMon);
+        for (var i = 0; i < 7; i++) {
+          var cur = new Date(start);
+          cur.setDate(start.getDate() + i);
+          dates.push(cur);
+        }
+      } else {
+        var y = anchor.getFullYear();
+        var m = anchor.getMonth();
+        var last = new Date(y, m + 1, 0).getDate();
+        for (var d = 1; d <= last; d++) {
+          dates.push(new Date(y, m, d));
+        }
+      }
+      return dates;
+    }
+
+    function resolveCellStatus_(user, ymd, dObj) {
+      // 1. Prioritas tertinggi: override manual di matriks (bisa ubah OFF menjadi WFO dll.)
+      var keyById = ymd + '__' + user.id;
+      var keyByName = ymd + '__' + user.name;
+      if (attendanceOverridesMap[keyById]) return attendanceOverridesMap[keyById].status;
+      if (attendanceOverridesMap[keyByName]) return attendanceOverridesMap[keyByName].status;
+
+      // 2. Prioritas kedua: Rencana Kehadiran Mendatang
+      if (Array.isArray(attendancePlansState)) {
+        for (var i = attendancePlansState.length - 1; i >= 0; i--) {
+          var p = attendancePlansState[i];
+          var matchUser = (p.userId && user.id && String(p.userId) === String(user.id)) ||
+                          (String(p.userName || '').toLowerCase() === String(user.name || '').toLowerCase());
+          if (matchUser && p.startDate <= ymd && ymd <= p.endDate) {
+            return p.status;
+          }
+        }
+      }
+
+      // 3. Default: weekend & libur nasional otomatis OFF
+      if (isHolidayOrWeekend_(dObj, ymd)) return 'OFF';
+
+      // 4. Hari ini gunakan status aktual user jika bukan OFF, selain itu default WFO
+      var todayYmd = toYmd_(new Date());
+      if (ymd === todayYmd && user.presence) return user.presence;
+      return 'WFO';
+    }
+
+    function setMatrixMode(mode) {
+      matrixMode = mode;
+      var bw = document.getElementById('mtxModeWeek');
+      var bm = document.getElementById('mtxModeMonth');
+      if (bw) bw.classList.toggle('active', mode === 'week');
+      if (bm) bm.classList.toggle('active', mode === 'month');
+      renderTeamPresenceMatrix();
+    }
+
+    function shiftMatrixPeriod(step) {
+      if (matrixMode === 'week') {
+        matrixAnchorDate.setDate(matrixAnchorDate.getDate() + (step * 7));
+      } else {
+        matrixAnchorDate.setMonth(matrixAnchorDate.getMonth() + step);
+      }
+      renderTeamPresenceMatrix();
+    }
+
+    function resetMatrixToday() {
+      matrixAnchorDate = new Date();
+      renderTeamPresenceMatrix();
+    }
+
+    function onMatrixCellChange(selectEl) {
+      var userId = selectEl.getAttribute('data-userid');
+      var userName = selectEl.getAttribute('data-username');
+      var dateStr = selectEl.getAttribute('data-date');
+      var newStatus = selectEl.value;
+      var key = dateStr + '__' + (userId || userName);
+
+      // Perbarui warna sel langsung
+      var td = selectEl.parentElement;
+      if (td) td.className = 'matrix-cell mc-' + newStatus;
+
+      var payload = {
+        key: key,
+        date: dateStr,
+        userId: userId,
+        userName: userName,
+        status: newStatus,
+        updatedAt: new Date().toISOString()
+      };
+
+      attendanceOverridesMap[key] = payload;
+      saveLocalOverrides_(attendanceOverridesMap);
+      renderTeamPresenceMatrix();
+
+      if (typeof callPlanApi_ === 'function') {
+        callPlanApi_('saveAttendanceOverride', { payload: payload });
+      }
+    }
+
+    function fetchAttendanceOverrides() {
+      if (typeof callPlanApi_ !== 'function') return;
+      callPlanApi_('getAttendanceOverrides', {}, function (res) {
+        if (res && res.ok && res.data) {
+          attendanceOverridesMap = res.data;
+          saveLocalOverrides_(attendanceOverridesMap);
+          renderTeamPresenceMatrix();
+        }
+      });
+    }
+
+    function renderTeamPresenceMatrix() {
+      var wrap = document.getElementById('teamPresenceMatrixWrap');
+      var labelEl = document.getElementById('matrixPeriodLabel');
+      var ctx = window.__karajoMatrixCtx;
+      if (!wrap || !ctx) return;
+
+      var dates = getMatrixDates_();
+      var todayYmd = toYmd_(new Date());
+
+      if (labelEl && dates.length > 0) {
+        if (matrixMode === 'week') {
+          var s = dates[0], e = dates[dates.length - 1];
+          labelEl.textContent = s.getDate() + ' ' + MONTH_NAMES_ID[s.getMonth()].slice(0, 3) + ' – ' + e.getDate() + ' ' + MONTH_NAMES_ID[e.getMonth()].slice(0, 3) + ' ' + e.getFullYear();
+        } else {
+          labelEl.textContent = MONTH_NAMES_ID[dates[0].getMonth()] + ' ' + dates[0].getFullYear();
+        }
+      }
+
+      // Hitung rekap harian (WFO, WFH, OFF)
+      var counts = dates.map(function () { return { WFO: 0, WFH: 0, OFF: 0 }; });
+
+      var headMonths = '<tr><th class="matrix-col-no" rowspan="3">No</th><th class="matrix-col-name" rowspan="3">Nama</th>' +
+        '<th colspan="' + dates.length + '">' + MONTH_NAMES_ID[dates[0].getMonth()] + ' ' + dates[0].getFullYear() + '</th></tr>';
+
+      var headDates = '<tr>' + dates.map(function (d) {
+        var ymd = toYmd_(d);
+        var cls = ymd === todayYmd ? 'matrix-day-today' : (isHolidayOrWeekend_(d, ymd) ? 'matrix-day-off' : '');
+        var title = ID_HOLIDAYS[ymd] ? ' title="' + escapePlanHtml_(ID_HOLIDAYS[ymd]) + '"' : '';
+        return '<th class="' + cls + '"' + title + '>' + d.getDate() + '</th>';
+      }).join('') + '</tr>';
+
+      var headDays = '<tr>' + dates.map(function (d) {
+        var ymd = toYmd_(d);
+        var cls = isHolidayOrWeekend_(d, ymd) ? 'matrix-day-off' : (ymd === todayYmd ? 'matrix-day-today' : '');
+        return '<th class="' + cls + '">' + DAY_INITIALS[d.getDay()] + '</th>';
+      }).join('') + '</tr>';
+
+      var rowsHtml = ctx.users.map(function (u, idx) {
+        var canEditRow = ctx.canEditOthers || (String(u.id) === String(ctx.me.id));
+        var cells = dates.map(function (d, di) {
+          var ymd = toYmd_(d);
+          var status = resolveCellStatus_(u, ymd, d);
+          if (status === 'WFO') counts[di].WFO++;
+          else if (status === 'WFH') counts[di].WFH++;
+          else if (status === 'OFF') counts[di].OFF++;
+
+          var opts = MATRIX_STATUSES.map(function (st) {
+            return '<option value="' + st + '"' + (st === status ? ' selected' : '') + '>' + st + '</option>';
+          }).join('');
+
+          return '<td class="matrix-cell mc-' + escapePlanHtml_(status) + '">' +
+            '<select class="matrix-cell-select" data-userid="' + escapePlanHtml_(u.id) + '" data-username="' + escapePlanHtml_(u.name) + '" data-date="' + ymd + '"' +
+            (canEditRow ? ' onchange="onMatrixCellChange(this)"' : ' disabled') + '>' +
+            opts + '</select></td>';
+        }).join('');
+
+        return '<tr><td class="matrix-col-no">' + (idx + 1) + '</td><td class="matrix-col-name">' + escapePlanHtml_(u.name) + '</td>' + cells + '</tr>';
+      }).join('');
+
+      var sumWfo = '<tr class="matrix-summary"><td colspan="2" style="text-align:left;padding-left:10px;">Total WFO</td>' + counts.map(function (c) { return '<td>' + c.WFO + '</td>'; }).join('') + '</tr>';
+      var sumWfh = '<tr class="matrix-summary"><td colspan="2" style="text-align:left;padding-left:10px;">Total WFH</td>' + counts.map(function (c) { return '<td>' + c.WFH + '</td>'; }).join('') + '</tr>';
+      var sumOff = '<tr class="matrix-summary"><td colspan="2" style="text-align:left;padding-left:10px;">Total OFF</td>' + counts.map(function (c) { return '<td>' + c.OFF + '</td>'; }).join('') + '</tr>';
+
+      wrap.innerHTML = '<table class="matrix-table"><thead>' + headMonths + headDates + headDays + '</thead><tbody>' + rowsHtml + sumWfo + sumWfh + sumOff + '</tbody></table>';
+    }
+
+    // Panggil otomatis setiap kali halaman Kehadiran selesai dirender
+    document.addEventListener('DOMContentLoaded', function () {
+      fetchAttendanceOverrides();
+      renderTeamPresenceMatrix();
     });
   </script>
 </body>
