@@ -731,6 +731,176 @@
     .demo-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
     .link-btn { background: none; border: 0; padding: 0; color: var(--primary); font-weight: 600; font-size: 12.5px; }
     .link-btn:hover { text-decoration: underline; }
+
+    /* === RENCANA KEHADIRAN MENDATANG === */
+    .plan-card {
+      background: var(--surface, #161b2c);
+      border: 1px solid var(--border, #262e45);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .plan-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .plan-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .plan-subtitle {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--text-secondary, #94a3b8);
+    }
+    .plan-form-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .plan-form-bottom {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+    .plan-field label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-secondary, #94a3b8);
+      margin-bottom: 4px;
+    }
+    .plan-input,
+    .plan-select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border, #2d3652);
+      background: var(--surface-muted, #0f1423);
+      color: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .plan-input:focus,
+    .plan-select:focus {
+      border-color: var(--primary, #6d5dfc);
+    }
+    .plan-btn-save {
+      padding: 9px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary, #6d5dfc);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .plan-btn-save:hover {
+      opacity: 0.92;
+    }
+    .plan-filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+    .plan-tab {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border, #2d3652);
+      background: transparent;
+      color: var(--text-secondary, #94a3b8);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .plan-tab.active {
+      background: var(--primary, #6d5dfc);
+      border-color: var(--primary, #6d5dfc);
+      color: #fff;
+    }
+    .plan-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+    .plan-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border, #262e45);
+      background: var(--surface-muted, #0f1423);
+    }
+    .plan-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .plan-item-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .plan-item-meta {
+      font-size: 12px;
+      color: var(--text-secondary, #94a3b8);
+    }
+    .plan-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .plan-badge-WFO { background: rgba(16,185,129,0.18); color: #34d399; }
+    .plan-badge-WFH { background: rgba(56,189,248,0.18); color: #38bdf8; }
+    .plan-badge-DL  { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .plan-badge-WFB { background: rgba(168,85,247,0.18); color: #c084fc; }
+    .plan-badge-Cuti { background: rgba(244,63,94,0.18); color: #fb7185; }
+    .plan-badge-LP  { background: rgba(148,163,184,0.2); color: #cbd5e1; }
+    .plan-btn-del {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(244,63,94,0.35);
+      background: transparent;
+      color: #fb7185;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .plan-btn-del:hover {
+      background: rgba(244,63,94,0.14);
+    }
+    .plan-empty {
+      text-align: center;
+      padding: 18px;
+      font-size: 12.5px;
+      color: var(--text-secondary, #94a3b8);
+      border: 1px dashed var(--border, #262e45);
+      border-radius: 12px;
+    }
+    @media (max-width: 768px) {
+      .plan-form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .plan-form-bottom {
+        grid-template-columns: 1fr;
+      }
+      .plan-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2852,6 +3022,52 @@
               '<button type="button" class="btn btn-primary" id="btnSaveOwnPresenceNote">Simpan Catatan</button>' +
             '</div>' +
           '</div>' +
+          '<section class="plan-card" id="attendancePlanSection">' +
+          '<div class="plan-header">' +
+            '<div>' +
+              '<h3 class="plan-title">Rencana Kehadiran Mendatang</h3>' +
+              '<p class="plan-subtitle">Jadwalkan status kehadiran untuk tanggal berikutnya (contoh: Cuti atau WFH pada 21–23 Des).</p>' +
+            '</div>' +
+            '<div class="plan-filter-tabs">' +
+              '<button type="button" class="plan-tab active" data-plan-filter="all" onclick="setAttendancePlanFilter(\'all\')">Semua Tim</button>' +
+              '<button type="button" class="plan-tab" data-plan-filter="mine" onclick="setAttendancePlanFilter(\'mine\')">Rencana Saya</button>' +
+            '</div>' +
+          '</div>' +
+          '<form id="attendancePlanForm" onsubmit="submitAttendancePlan(event)">' +
+            '<div class="plan-form-grid">' +
+              '<div class="plan-field">' +
+                '<label for="planMember">Anggota</label>' +
+                '<input id="planMember" class="plan-input" type="text" placeholder="Nama anggota" value="' + S.esc(me.name) + '" required>' +
+              '</div>' +
+              '<div class="plan-field">' +
+                '<label for="planStatus">Status</label>' +
+                '<select id="planStatus" class="plan-select" required>' +
+                  '<option value="Cuti">Cuti</option>' +
+                  '<option value="WFH">WFH — Work From Home</option>' +
+                  '<option value="DL">DL — Dinas Luar</option>' +
+                  '<option value="WFB">WFB — Work From Base</option>' +
+                  '<option value="WFO">WFO — Work From Office</option>' +
+                  '<option value="LP">LP — Lepas Piket</option>' +
+                '</select>' +
+              '</div>' +
+              '<div class="plan-field">' +
+                '<label for="planStartDate">Tanggal Mulai</label>' +
+                '<input id="planStartDate" class="plan-input" type="date" required>' +
+              '</div>' +
+              '<div class="plan-field">' +
+                '<label for="planEndDate">Tanggal Selesai</label>' +
+                '<input id="planEndDate" class="plan-input" type="date" required>' +
+              '</div>' +
+            '</div>' +
+            '<div class="plan-form-bottom">' +
+              '<input id="planNote" class="plan-input" type="text" placeholder="Catatan opsional (mis. Cuti tahunan / WFH koordinasi konten)">' +
+              '<button type="submit" class="plan-btn-save" id="planSaveBtn">+ Simpan Rencana</button>' +
+            '</div>' +
+          '</form>' +
+          '<div class="plan-list" id="attendancePlanList">' +
+            '<div class="plan-empty">Memuat rencana kehadiran...</div>' +
+          '</div>' +
+        '</section>' +
           '<div class="card">' +
             '<div class="card-header" style="flex-wrap:wrap;"><div><h2 class="card-title">Status Kehadiran Tim (' + shownUsers.length + ')</h2><p class="card-subtitle">' + (canEditOthers ? 'Klik "Ubah Kehadiran" pada kartu anggota untuk memperbarui status & catatan' : 'Klik filter untuk menyaring berdasarkan lokasi kerja') + '</p></div>' +
               '<div style="display:flex;flex-wrap:wrap;gap:6px;"><button type="button" class="btn btn-sm ' + (filterPres === 'all' ? 'btn-primary' : 'btn-secondary') + '" data-pres-filter="all">Semua (' + users.length + ')</button>' +
@@ -4477,6 +4693,222 @@
         startKarajoApp();
       }
     })(window);
+    /* === 9. RENCANA KEHADIRAN MENDATANG === */
+    var ATTENDANCE_PLANS_KEY = 'karajo_attendance_plans_v1';
+    var attendancePlansState = [];
+    var attendancePlanFilter = 'all';
+
+    function getCurrentUserLabel_() {
+      // Ganti sesuai variabel/objek user aktif di aplikasimu jika ada
+      var nameEl = document.querySelector('#planMember');
+      if (window.Store && typeof Store.getCurrentUser === 'function') {
+        var u = Store.getCurrentUser();
+        if (u && u.name) return u.name;
+      }
+      return nameEl && nameEl.value ? nameEl.value.trim() : 'Moh. Alif Fathulloh';
+    }
+
+    function formatRangeID_(startStr, endStr) {
+      var months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+      var s = String(startStr).split('-');
+      var e = String(endStr).split('-');
+      if (s.length !== 3 || e.length !== 3) return startStr + ' - ' + endStr;
+
+      var sd = parseInt(s[2], 10), sm = months[parseInt(s[1], 10) - 1], sy = s[0];
+      var ed = parseInt(e[2], 10), em = months[parseInt(e[1], 10) - 1], ey = e[0];
+
+      if (startStr === endStr) return sd + ' ' + sm + ' ' + sy;
+      if (sy === ey && sm === em) return sd + '–' + ed + ' ' + sm + ' ' + sy;
+      if (sy === ey) return sd + ' ' + sm + ' – ' + ed + ' ' + em + ' ' + sy;
+      return sd + ' ' + sm + ' ' + sy + ' – ' + ed + ' ' + em + ' ' + ey;
+    }
+
+    function escapePlanHtml_(str) {
+      return String(str || '').replace(/[&<>"']/g, function (m) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+      });
+    }
+
+    function loadLocalPlans_() {
+      try {
+        var raw = localStorage.getItem(ATTENDANCE_PLANS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalPlans_(list) {
+      try {
+        localStorage.setItem(ATTENDANCE_PLANS_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function setAttendancePlanFilter(mode) {
+      attendancePlanFilter = mode;
+      var tabs = document.querySelectorAll('[data-plan-filter]');
+      tabs.forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-plan-filter') === mode);
+      });
+      renderAttendancePlans();
+    }
+
+    function renderAttendancePlans() {
+      var container = document.getElementById('attendancePlanList');
+      if (!container) return;
+
+      var today = new Date().toISOString().slice(0, 10);
+      var currentName = getCurrentUserLabel_().toLowerCase();
+
+      var items = attendancePlansState
+        .filter(function (p) { return p.endDate >= today; }) // hanya tampilkan hari ini & mendatang
+        .filter(function (p) {
+          if (attendancePlanFilter === 'mine') {
+            return String(p.userName || '').toLowerCase() === currentName;
+          }
+          return true;
+        })
+        .sort(function (a, b) { return a.startDate.localeCompare(b.startDate); });
+
+      if (items.length === 0) {
+        container.innerHTML = '<div class="plan-empty">Belum ada rencana kehadiran mendatang.</div>';
+        return;
+      }
+
+      container.innerHTML = items.map(function (p) {
+        var badgeClass = 'plan-badge plan-badge-' + escapePlanHtml_(p.status);
+        var noteHtml = p.note ? ' &bull; ' + escapePlanHtml_(p.note) : '';
+        return (
+          '<div class="plan-item">' +
+            '<div class="plan-item-info">' +
+              '<div class="plan-item-top">' +
+                '<span>' + escapePlanHtml_(p.userName) + '</span>' +
+                '<span class="' + badgeClass + '">' + escapePlanHtml_(p.status) + '</span>' +
+              '</div>' +
+              '<div class="plan-item-meta">' +
+                escapePlanHtml_(formatRangeID_(p.startDate, p.endDate)) + noteHtml +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="plan-btn-del" onclick="deleteAttendancePlan(\'' + escapePlanHtml_(p.id) + '\')">Hapus</button>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function callPlanApi_(action, payload, onOk, onErr) {
+      if (typeof GAS_API_URL === 'undefined' || !GAS_API_URL) {
+        if (typeof onErr === 'function') onErr(new Error('GAS_API_URL belum tersedia'));
+        return;
+      }
+      fetch(GAS_API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        credentials: 'omit',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ action: action }, payload || {}))
+      })
+        .then(function (r) { return r.text(); })
+        .then(function (txt) {
+          var res = JSON.parse(txt);
+          if (typeof onOk === 'function') onOk(res);
+        })
+        .catch(function (err) {
+          if (typeof onErr === 'function') onErr(err);
+        });
+    }
+
+    function fetchAttendancePlans() {
+      attendancePlansState = loadLocalPlans_();
+      renderAttendancePlans();
+
+      callPlanApi_('getAttendancePlans', {}, function (res) {
+        if (res && res.ok && Array.isArray(res.data)) {
+          attendancePlansState = res.data;
+          saveLocalPlans_(attendancePlansState);
+          renderAttendancePlans();
+        }
+      });
+    }
+
+    function submitAttendancePlan(e) {
+      e.preventDefault();
+      var userName = document.getElementById('planMember').value.trim();
+      var status = document.getElementById('planStatus').value;
+      var startDate = document.getElementById('planStartDate').value;
+      var endDate = document.getElementById('planEndDate').value;
+      var note = document.getElementById('planNote').value.trim();
+      var btn = document.getElementById('planSaveBtn');
+
+      if (!userName || !startDate || !endDate) return;
+      if (endDate < startDate) {
+        alert('Tanggal selesai tidak boleh lebih awal dari tanggal mulai.');
+        return;
+      }
+
+      var plan = {
+        id: 'PLN-' + Date.now(),
+        userName: userName,
+        status: status,
+        startDate: startDate,
+        endDate: endDate,
+        note: note
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      // Simpan langsung ke UI & localStorage agar responsif
+      attendancePlansState.push(plan);
+      saveLocalPlans_(attendancePlansState);
+      renderAttendancePlans();
+      document.getElementById('planNote').value = '';
+
+      callPlanApi_('saveAttendancePlan', { payload: plan }, function (res) {
+        btn.disabled = false;
+        btn.textContent = '+ Simpan Rencana';
+        if (res && res.ok && res.data) {
+          // Ganti ID lokal dengan data resmi dari server
+          attendancePlansState = attendancePlansState.map(function (item) {
+            return item.id === plan.id ? res.data : item;
+          });
+          saveLocalPlans_(attendancePlansState);
+          renderAttendancePlans();
+        }
+      }, function () {
+        btn.disabled = false;
+        btn.textContent = '+ Simpan Rencana';
+      });
+    }
+
+    function deleteAttendancePlan(id) {
+      if (!confirm('Hapus rencana kehadiran ini?')) return;
+      attendancePlansState = attendancePlansState.filter(function (p) { return p.id !== id; });
+      saveLocalPlans_(attendancePlansState);
+      renderAttendancePlans();
+
+      callPlanApi_('deleteAttendancePlan', { payload: { id: id } });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var startEl = document.getElementById('planStartDate');
+      var endEl = document.getElementById('planEndDate');
+      var memberEl = document.getElementById('planMember');
+      if (startEl && endEl) {
+        var today = new Date().toISOString().slice(0, 10);
+        startEl.min = today;
+        endEl.min = today;
+        startEl.value = today;
+        endEl.value = today;
+        startEl.addEventListener('change', function () {
+          if (endEl.value < startEl.value) endEl.value = startEl.value;
+          endEl.min = startEl.value;
+        });
+      }
+      if (memberEl && !memberEl.value) {
+        memberEl.value = getCurrentUserLabel_();
+      }
+      fetchAttendancePlans();
+    });
   </script>
 </body>
 </html>
