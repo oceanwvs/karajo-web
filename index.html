@@ -1390,7 +1390,33 @@
         '2026-08-17': { name: 'Proklamasi Kemerdekaan RI', type: 'Libur Nasional' },
         '2026-08-25': { name: 'Maulid Nabi Muhammad SAW', type: 'Libur Nasional' },
         '2026-12-24': { name: 'Cuti Bersama Kelahiran Yesus Kristus', type: 'Cuti Bersama' },
-        '2026-12-25': { name: 'Kelahiran Yesus Kristus (Natal)', type: 'Libur Nasional' }
+        '2026-12-25': { name: 'Kelahiran Yesus Kristus (Natal)', type: 'Libur Nasional' },
+        '2027-01-01': { name: 'Tahun Baru Masehi', type: 'Libur Nasional' },
+        '2027-01-05': { name: 'Isra Mikraj', type: 'Libur Nasional' },
+        '2027-02-05': { name: 'Cuti Bersama Imlek', type: 'Cuti Bersama' },
+        '2027-02-06': { name: 'Tahun Baru Imlek', type: 'Libur Nasional' },
+        '2027-03-08': { name: 'Hari Suci Nyepi', type: 'Libur Nasional' },
+        '2027-03-09': { name: 'Cuti Bersama Idulfitri 1448 H', type: 'Cuti Bersama' },
+        '2027-03-10': { name: 'Idulfitri 1448 H', type: 'Libur Nasional' },
+        '2027-03-11': { name: 'Idulfitri 1448 H', type: 'Libur Nasional' },
+        '2027-03-12': { name: 'Cuti Bersama Idulfitri 1448 H', type: 'Cuti Bersama' },
+        '2027-03-15': { name: 'Cuti Bersama Idulfitri 1448 H', type: 'Cuti Bersama' },
+        '2027-03-25': { name: 'Cuti Bersama Wafat Yesus Kristus', type: 'Cuti Bersama' },
+        '2027-03-26': { name: 'Wafat Yesus Kristus', type: 'Libur Nasional' },
+        '2027-03-28': { name: 'Hari Paskah', type: 'Libur Nasional' },
+        '2027-05-01': { name: 'Hari Buruh', type: 'Libur Nasional' },
+        '2027-05-06': { name: 'Kenaikan Yesus Kristus', type: 'Libur Nasional' },
+        '2027-05-17': { name: 'Iduladha 1448 H', type: 'Libur Nasional' },
+        '2027-05-18': { name: 'Cuti Bersama Iduladha 1448 H', type: 'Cuti Bersama' },
+        '2027-05-19': { name: 'Cuti Bersama Waisak', type: 'Cuti Bersama' },
+        '2027-05-20': { name: 'Hari Raya Waisak', type: 'Libur Nasional' },
+        '2027-06-01': { name: 'Hari Lahir Pancasila', type: 'Libur Nasional' },
+        '2027-06-06': { name: '1 Muharam', type: 'Libur Nasional' },
+        '2027-08-15': { name: 'Maulid Nabi', type: 'Libur Nasional' },
+        '2027-08-17': { name: 'Proklamasi Kemerdekaan', type: 'Libur Nasional' },
+        '2027-12-24': { name: 'Cuti Bersama Kelahiran Yesus Kristus', type: 'Cuti Bersama' },
+        '2027-12-25': { name: 'Kelahiran Yesus Kristus', type: 'Libur Nasional' },
+        '2027-12-26': { name: 'Isra Mikraj 1449 H', type: 'Libur Nasional' }
       };
 
       var LOGIN_WALLPAPER_PRESETS = [
@@ -5130,37 +5156,7 @@
     var matrixAnchorDate = new Date();
 
     // Daftar libur nasional tetap (tambahkan tanggal cuti bersama / hari besar keagamaan sesuai SKB)
-    var ID_HOLIDAYS = {
-     // Daftar 2027 tetap dipertahankan di sini
-      '2027-01-01': 'Tahun Baru Masehi',
-      '2027-01-05': 'Isra Mikraj',
-      '2027-02-06': 'Tahun Baru Imlek',
-      '2027-03-08': 'Hari Suci Nyepi',
-      '2027-03-10': 'Idulfitri 1448 H',
-      '2027-03-11': 'Idulfitri 1448 H',
-      '2027-03-26': 'Wafat Yesus Kristus',
-      '2027-03-28': 'Hari Paskah',
-      '2027-05-01': 'Hari Buruh',
-      '2027-05-06': 'Kenaikan Yesus Kristus',
-      '2027-05-17': 'Iduladha 1448 H',
-      '2027-05-20': 'Hari Raya Waisak',
-      '2027-06-01': 'Hari Lahir Pancasila',
-      '2027-06-06': '1 Muharam',
-      '2027-08-15': 'Maulid Nabi',
-      '2027-08-17': 'Proklamasi Kemerdekaan',
-      '2027-12-25': 'Kelahiran Yesus Kristus',
-      '2027-12-26': 'Isra Mikraj 1449 H',
-      '2027-02-05': 'Cuti Bersama Imlek',
-      '2027-03-09': 'Cuti Bersama Idulfitri 1448 H',
-      '2027-03-12': 'Cuti Bersama Idulfitri 1448 H',
-      '2027-03-15': 'Cuti Bersama Idulfitri 1448 H',
-      '2027-03-25': 'Cuti Bersama Wafat Yesus Kristus',
-      '2027-05-18': 'Cuti Bersama Iduladha 1448 H',
-      '2027-05-19': 'Cuti Bersama Waisak',
-      '2027-12-24': 'Cuti Bersama Kelahiran Yesus Kristus'
-    };
-
-    // Otomatis ambil semua data 2026 dari HOLIDAYS_2026
+    var ID_HOLIDAYS = { };
     if (window.KarajoData && window.KarajoData.HOLIDAYS_2026) {
       Object.keys(window.KarajoData.HOLIDAYS_2026).forEach(function (tgl) {
         ID_HOLIDAYS[tgl] = window.KarajoData.HOLIDAYS_2026[tgl].name;
