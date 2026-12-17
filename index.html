@@ -5373,10 +5373,6 @@
         return '<tr><td class="matrix-col-no">' + (idx + 1) + '</td><td class="matrix-col-name">' + escapePlanHtml_(u.name) + '</td>' + cells + '</tr>';
       }).join('');
 
-      var sumWfo = '<tr class="matrix-summary"><td colspan="2" style="text-align:left;padding-left:10px;">Total WFO</td>' + counts.map(function (c) { return '<td>' + c.WFO + '</td>'; }).join('') + '</tr>';
-      var sumWfh = '<tr class="matrix-summary"><td colspan="2" style="text-align:left;padding-left:10px;">Total WFH</td>' + counts.map(function (c) { return '<td>' + c.WFH + '</td>'; }).join('') + '</tr>';
-      var sumOff = '<tr class="matrix-summary"><td colspan="2" style="text-align:left;padding-left:10px;">Total OFF</td>' + counts.map(function (c) { return '<td>' + c.OFF + '</td>'; }).join('') + '</tr>';
-
       wrap.innerHTML = '<table class="matrix-table"><thead>' + headMonths + headDates + headDays + '</thead><tbody>' + rowsHtml + sumWfo + sumWfh + sumOff + '</tbody></table>';
     }
 
