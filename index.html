@@ -2082,7 +2082,7 @@
           saveLocalSession(getTodayIso()); // <-- simpan tanggal login hari ini
           return cb({ ok: true, user: found });
         }
-        invokeBackend('verifyLogin', [u, p], function (res) {
+        callGasApi('verifyLogin', { username: u, password: p }, function (res) {
           if (!res || !res.ok) return cb({ ok: false, error: (res && res.error) || 'Login gagal.' });
           if (res.fullData) {
             state = normalizeState(Object.assign({}, res.fullData, {
@@ -4945,6 +4945,23 @@
         }, 45000);
       }
 
+      function checkDailySessionExpiry() {
+        if (S.isSessionExpired()) {
+          S.logout();
+          closeModal();
+          renderMain();
+          showToast('Sesi berakhir karena pergantian hari. Silakan login kembali.');
+        }
+      }
+
+        // Cek saat tab dibuka kembali dari background / layar HP dinyalakan
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) checkDailySessionExpiry();
+      });
+
+      // Cek berkala setiap 1 menit jika tab terus aktif melewati 00:00
+      setInterval(checkDailySessionExpiry, 60000);
+
       function startKarajoApp() {
         if (window.__karajoBooted) return;
         window.__karajoBooted = true;
@@ -5419,30 +5436,6 @@
       fetchAttendanceOverrides();
       renderTeamPresenceMatrix();
     });
-
-    function checkDailySessionExpiry() {
-        if (S.isSessionExpired()) {
-          S.logout();
-          closeModal();
-          renderApp();
-          toast('Sesi berakhir karena pergantian hari. Silakan login kembali.');
-        }
-      }
-
-      // Cek saat tab dibuka kembali dari background / layar HP dinyalakan
-      document.addEventListener('visibilitychange', function () {
-        if (!document.hidden) checkDailySessionExpiry();
-      });
-
-      // Cek berkala setiap 1 menit jika tab terus aktif melewati 00:00
-      setInterval(checkDailySessionExpiry, 60000);
-
-      /* BOOTSTRAP INITIALIZATION */
-      applyTheme();
-      S.fetchServerState(function () {
-        document.getElementById('bootLoadingOverlay').hidden = true;
-        renderApp();
-      });
   </script>
 </body>
 </html>
