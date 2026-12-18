@@ -1360,7 +1360,7 @@
         { id: 'WFO', full: 'Work From Office', desc: 'Hadir fisik di kantor' },
         { id: 'WFH', full: 'Work From Home', desc: 'Bekerja dari rumah' },
         { id: 'DL', full: 'Dinas Luar', desc: 'Penugasan / liputan luar kantor' },
-        { id: 'WFB', full: 'Work From Home Tambahan Ibu Hamil', desc: 'WFH khusus ibu hamil / menyusui' },
+        { id: 'WFB', full: 'Work From Ibu Hamil', desc: 'WFH khusus ibu hamil / menyusui' },
         { id: 'Cuti', full: 'Cuti', desc: 'Sedang mengambil cuti' },
         { id: 'LP', full: 'Libur Pengganti', desc: 'Lepas piket / istirahat tugas' }
       ];
@@ -1806,28 +1806,46 @@
 
       function loadLocalSession() {
         try {
-          var raw = localStorage.getItem(SESSION_KEY);
-          return raw ? JSON.parse(raw) : {};
+          var sess = JSON.parse(localStorage.getItem(SESSION_KEY) || '{}');
+          var today = getTodayIso();
+          // Jika sesi berasal dari hari sebelumnya, otomatis hapus currentUserId
+          if (sess.currentUserId && sess.loginDate !== today) {
+            sess.currentUserId = null;
+            sess.loginDate = null;
+            localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+          }
+          return sess;
         } catch (e) {
           return {};
         }
       }
 
-      function saveLocalSession() {
+      function saveLocalSession(explicitLoginDate) {
         try {
-          localStorage.setItem(
-            SESSION_KEY,
-            JSON.stringify({
-              currentUserId: state.currentUserId,
-              themeMode: state.themeMode,
-              scope: state.scope,
-              selectedDivisionId: state.selectedDivisionId
-            })
-          );
-          if (!isGasEnv) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          }
+          var prev = {};
+          try { prev = JSON.parse(localStorage.getItem(SESSION_KEY) || '{}'); } catch (e) {}
+          var nextLoginDate = state.currentUserId
+            ? (explicitLoginDate || prev.loginDate || getTodayIso())
+            : null;
+
+          localStorage.setItem(SESSION_KEY, JSON.stringify({
+            currentUserId: state.currentUserId,
+            loginDate: nextLoginDate,
+            themeMode: state.themeMode,
+            scope: state.scope,
+            selectedDivisionId: state.selectedDivisionId
+          }));
+          if (!isGasEnvironment()) localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
+      }
+
+      function isSessionExpired() {
+        try {
+          var sess = JSON.parse(localStorage.getItem(SESSION_KEY) || '{}');
+          return Boolean(state.currentUserId && sess.loginDate && sess.loginDate !== getTodayIso());
+        } catch (e) {
+          return false;
+        }
       }
 
       function normalizeState(parsed) {
@@ -2054,42 +2072,33 @@
         return { ok: true, user: found };
       }
 
-      function loginWithServer(username, password, callback) {
-        var cleanUser = String(username || '').trim().toLowerCase();
-        var cleanPass = String(password || '');
-
-        if (!isGasEnv) {
-          callback(login(cleanUser, cleanPass));
-          return;
+      function loginWithServer(username, password, cb) {
+        var u = String(username || '').trim().toLowerCase();
+        var p = String(password || '');
+        if (!isGasEnvironment()) {
+          var found = state.users.find(function (x) { return x.username.toLowerCase() === u && String(x.password) === p; });
+          if (!found) return cb({ ok: false, error: 'User ID atau Password salah.' });
+          state.currentUserId = found.id;
+          saveLocalSession(getTodayIso()); // <-- simpan tanggal login hari ini
+          return cb({ ok: true, user: found });
         }
-
-        callGasApi(
-          'verifyLogin',
-          { username: cleanUser, password: cleanPass },
-          function (res) {
-            if (!res || !res.ok) {
-              callback({ ok: false, error: (res && res.error) || 'User ID atau Password salah.' });
-              return;
-            }
-            if (res.fullData) {
-              var merged = Object.assign({}, res.fullData, {
-                currentUserId: res.user.id,
-                themeMode: state.themeMode,
-                scope: state.scope,
-                selectedDivisionId: state.selectedDivisionId
-              });
-              state = normalizeState(merged);
-            } else {
-              state.currentUserId = res.user.id;
-            }
-            saveLocalSession();
-            setSyncIndicator('☁️ Terhubung');
-            callback({ ok: true, user: res.user });
-          },
-          function (err) {
-            callback({ ok: false, error: 'Gagal terhubung ke server: ' + err.message });
+        invokeBackend('verifyLogin', [u, p], function (res) {
+          if (!res || !res.ok) return cb({ ok: false, error: (res && res.error) || 'Login gagal.' });
+          if (res.fullData) {
+            state = normalizeState(Object.assign({}, res.fullData, {
+              currentUserId: res.user.id,
+              themeMode: state.themeMode,
+              scope: state.scope,
+              selectedDivisionId: state.selectedDivisionId
+            }));
+          } else {
+            state.currentUserId = res.user.id;
           }
-        );
+          saveLocalSession(getTodayIso()); // <-- simpan tanggal login hari ini
+          cb({ ok: true, user: res.user });
+        }, function (err) {
+          cb({ ok: false, error: 'Gagal menghubungi server: ' + err.message });
+        });
       }
 
       function logout() {
@@ -2725,7 +2734,11 @@
         getCurrentUser: getCurrentUser,
         login: login,
         loginWithServer: loginWithServer,
-        logout: logout,
+        logout: function () {
+          state.currentUserId = null;
+          saveLocalSession();
+        },
+        isSessionExpired: isSessionExpired,
         setThemeMode: setThemeMode,
         getThemeMode: getThemeMode,
         getLoginWallpaper: getLoginWallpaper,
@@ -3308,9 +3321,9 @@
                   '<option value="Cuti">Cuti</option>' +
                   '<option value="WFH">WFH — Work From Home</option>' +
                   '<option value="DL">DL — Dinas Luar</option>' +
-                  '<option value="WFB">WFB — Work From Home Ibu Hamil</option>' +
+                  '<option value="WFB">WFB — Work From Base</option>' +
                   '<option value="WFO">WFO — Work From Office</option>' +
-                  '<option value="LP">LP — Libur Pengganti</option>' +
+                  '<option value="LP">LP — Lepas Piket</option>' +
                 '</select>' +
               '</div>' +
               '<div class="plan-field">' +
@@ -5406,6 +5419,30 @@
       fetchAttendanceOverrides();
       renderTeamPresenceMatrix();
     });
+
+    function checkDailySessionExpiry() {
+        if (S.isSessionExpired()) {
+          S.logout();
+          closeModal();
+          renderApp();
+          toast('Sesi berakhir karena pergantian hari. Silakan login kembali.');
+        }
+      }
+
+      // Cek saat tab dibuka kembali dari background / layar HP dinyalakan
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) checkDailySessionExpiry();
+      });
+
+      // Cek berkala setiap 1 menit jika tab terus aktif melewati 00:00
+      setInterval(checkDailySessionExpiry, 60000);
+
+      /* BOOTSTRAP INITIALIZATION */
+      applyTheme();
+      S.fetchServerState(function () {
+        document.getElementById('bootLoadingOverlay').hidden = true;
+        renderApp();
+      });
   </script>
 </body>
 </html>
