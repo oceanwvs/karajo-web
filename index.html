@@ -1719,6 +1719,7 @@
       var SESSION_KEY = 'karajo_session_v1';
       var STORAGE_KEY = 'karajo_state_v1';
       var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwRnDExHvh9yxhTnnARe1Cs8eaVPVAdwwPg6HeKWZ5T2Ji8DEjGGUKnkmE7wwksnoQkqw/exec';
+      global.GAS_API_URL = GAS_API_URL;
       var isGasEnv = Boolean(GAS_API_URL); // Aktif juga saat di-host di luar GAS
 
       function callGasApi(action, params, onSuccess, onFailure) {
@@ -4997,8 +4998,8 @@
     function getCurrentUserLabel_() {
       // Ganti sesuai variabel/objek user aktif di aplikasimu jika ada
       var nameEl = document.querySelector('#planMember');
-      if (window.Store && typeof Store.getCurrentUser === 'function') {
-        var u = Store.getCurrentUser();
+      if (window.KarajoStore && typeof window.KarajoStore.getCurrentUser === 'function') {
+        var u = window.KarajoStore.getCurrentUser();
         if (u && u.name) return u.name;
       }
       return nameEl && nameEl.value ? nameEl.value.trim() : 'Moh. Alif Fathulloh';
@@ -5128,7 +5129,10 @@
 
     function submitAttendancePlan(e) {
       e.preventDefault();
-      var userName = document.getElementById('planMember').value.trim();
+      var memberEl = document.getElementById('planMember');
+      var selectedOpt = memberEl.options[memberEl.selectedIndex];
+      var userId = selectedOpt ? (selectedOpt.getAttribute('data-userid') || '') : '';
+      var userName = memberEl.value.trim();
       var status = document.getElementById('planStatus').value;
       var startDate = document.getElementById('planStartDate').value;
       var endDate = document.getElementById('planEndDate').value;
@@ -5143,6 +5147,7 @@
 
       var plan = {
         id: 'PLN-' + Date.now(),
+        userId: userId,
         userName: userName,
         status: status,
         startDate: startDate,
