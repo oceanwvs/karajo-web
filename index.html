@@ -4,32 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>karajo. — Koordinasi Kerja, Kalender &amp; Kehadiran Tim</title>
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#F85E00" />
   <style>
     /* ============ DESIGN TOKENS & THEMES ============ */
     :root,
     [data-theme="light"] {
       color-scheme: light;
-      --bg: #f6f8fc;
+      --bg: #fdf8f2;
       --surface: #ffffff;
-      --surface-muted: #f1f4fa;
-      --surface-subtle: #e9eef7;
-      --border: #e3e8f2;
-      --border-strong: #cdd6e6;
-      --divider: #eef2f8;
+      --surface-muted: #faf0e4;
+      --surface-subtle: #f3e4d0;
+      --border: #e8d5bd;
+      --border-strong: #d5bc9d;
+      --divider: #f3e6d5;
 
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
+      --text: #2a1810;
+      --text-secondary: #5c4033;
+      --text-muted: #7e6855;
 
-      --primary: #635bff;
-      --primary-hover: #5148f5;
-      --primary-soft: #eef0ff;
+      --primary: #F85E00;
+      --primary-hover: #d94f00;
+      --primary-soft: rgba(255, 210, 157, 0.45);
 
       --status-unassigned: #64748b;
       --status-unassigned-bg: #f1f5f9;
       --status-notstarted: #d97706;
       --status-notstarted-bg: #fef3c7;
-      --status-progress: #2563eb;
+      --status-progress: #F85E00;
       --status-progress-bg: #dbeafe;
       --status-review: #7c3aed;
       --status-review-bg: #ede9fe;
@@ -69,11 +75,11 @@
       --pres-lp: #475569;
       --pres-lp-bg: #e2e8f0;
 
-      --friday-color: #059669;
-      --friday-bg: #ecfdf5;
+      --friday-color: #918450;
+      --friday-bg: rgba(145, 132, 80, 0.14);
       --friday-border: #a7f3d0;
-      --weekend-color: #dc2626;
-      --weekend-bg: #fef2f2;
+      --weekend-color: #a41623;
+      --weekend-bg: rgba(164, 22, 35, 0.1);
       --weekend-border: #fecaca;
 
       --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
@@ -88,28 +94,28 @@
 
     [data-theme="dark"] {
       color-scheme: dark;
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-muted: #1a2335;
-      --surface-subtle: #243047;
-      --border: #263248;
-      --border-strong: #374763;
-      --divider: #1e293b;
+      --bg: #171210;
+      --surface: #211a17;
+      --surface-muted: #2c231f;
+      --surface-subtle: #382c26;
+      --border: #3d312b;
+      --border-strong: #54443b;
+      --divider: #2e241f;
 
-      --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
+      --text: #fdf4ea;
+      --text-secondary: #e2ccb5;
+      --text-muted: #b09882;
 
-      --primary: #7c75ff;
-      --primary-hover: #8e88ff;
-      --primary-soft: rgba(124, 117, 255, 0.18);
+      --primary: #FFB563;
+      --primary-hover: #FFD29D;
+      --primary-soft: rgba(248, 94, 0, 0.22);
 
       --status-unassigned: #94a3b8;
       --status-unassigned-bg: rgba(148, 163, 184, 0.16);
       --status-notstarted: #fbbf24;
       --status-notstarted-bg: rgba(245, 158, 11, 0.18);
-      --status-progress: #60a5fa;
-      --status-progress-bg: rgba(59, 130, 246, 0.2);
+      --status-progress: #ffb563;
+      --status-progress-bg: rgba(248, 94, 0, 0.2);
       --status-review: #c084fc;
       --status-review-bg: rgba(168, 85, 247, 0.2);
       --status-done: #34d399;
@@ -132,8 +138,8 @@
       --type-adm-bg: rgba(20, 184, 166, 0.18);
       --type-des: #f472b6;
       --type-des-bg: rgba(236, 72, 153, 0.18);
-      --type-agn: #fbbf24;
-      --type-agn-bg: rgba(245, 158, 11, 0.18);
+      --type-agn: #FFD29D;
+      --type-agn-bg: rgba(255, 181, 99, 0.16);
 
       --pres-wfo: #34d399;
       --pres-wfo-bg: rgba(16, 185, 129, 0.2);
@@ -148,18 +154,26 @@
       --pres-lp: #cbd5e1;
       --pres-lp-bg: rgba(148, 163, 184, 0.2);
 
-      --friday-color: #34d399;
-      --friday-bg: rgba(16, 185, 129, 0.13);
-      --friday-border: rgba(16, 185, 129, 0.34);
-      --weekend-color: #f87171;
-      --weekend-bg: rgba(239, 68, 68, 0.13);
-      --weekend-border: rgba(239, 68, 68, 0.34);
+      --friday-color: #c5b679;
+      --friday-bg: rgba(145, 132, 80, 0.16);
+      --friday-border: rgba(145, 132, 80, 0.38);
+      --weekend-color: #e86f79;
+      --weekend-bg: rgba(164, 22, 35, 0.18);
+      --weekend-border: rgba(164, 22, 35, 0.42);
 
       --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
       --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
       --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.65);
     }
 
+    [data-theme="dark"] .btn-primary {
+      color: #2a1810;
+    }
+    
+    [data-theme="dark"] .matrix-day-today {
+      background: rgba(255, 181, 99, 0.2) !important;
+      color: #FFD29D !important;
+    }
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
 
@@ -236,7 +250,7 @@
       white-space: nowrap;
     }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #ffffff; box-shadow: 0 2px 6px rgba(99, 91, 255, 0.28); }
+    .btn-primary { background: var(--primary); color: #ffffff; box-shadow: 0 2px 6px rgba(248, 94, 255, 0.3); }
     .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-secondary { background: var(--surface); border-color: var(--border); color: var(--text); }
     .btn-secondary:hover:not(:disabled) { background: var(--surface-muted); }
@@ -348,7 +362,7 @@
       justify-content: center;
       padding: 20px 16px;
       position: relative;
-      background: radial-gradient(circle at top right, rgba(99, 91, 255, 0.14), transparent 45%), var(--bg);
+      background: radial-gradient(circle at top right, rgba(255, 181, 99, 0.32), transparent 48%), var(--bg);
     }
     .login-screen.has-wallpaper::before {
       content: '';
@@ -376,13 +390,11 @@
       width: 38px;
       height: 38px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #635bff, #4338ca);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 20px;
-      display: grid;
-      place-items: center;
+      object-fit: contain;
+      display: block;
       flex-shrink: 0;
+      background: linear-gradient(135deg, #F85E00, #A41623);
+      padding: 6px;
     }
     .login-brand-text { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
     .login-brand-dot { color: var(--primary); }
@@ -496,7 +508,7 @@
     .card-subtitle { font-size: 12.5px; color: var(--text-muted); margin: 2px 0 0; }
     .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
     .hero-welcome {
-      background: linear-gradient(135deg, #4f46e5 0%, #635bff 55%, #0ea5e9 100%);
+      background: linear-gradient(135deg, #A41623 0%, #F85E00 58%, #918450 100%);
       color: #ffffff;
       border-radius: 20px;
       padding: 22px;
@@ -658,7 +670,7 @@
     }
     .mb-item { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10.5px; font-weight: 600; color: var(--text-muted); padding: 4px 2px; min-width: 0; }
     .mb-item.active { color: var(--primary); }
-    .mb-fab { width: 44px; height: 44px; border-radius: 999px; background: var(--primary); color: #ffffff; border: 0; display: grid; place-items: center; margin: 0 auto; box-shadow: 0 6px 16px rgba(99, 91, 255, 0.38); }
+    .mb-fab { width: 44px; height: 44px; border-radius: 999px; background: var(--primary); color: #ffffff; border: 0; display: grid; place-items: center; margin: 0 auto; box-shadow: 0 6px 16px rgba(164, 22, 35, 0.35); }
 
     /* Toast */
     .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 95; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
@@ -1028,8 +1040,8 @@
       color: #fb7185 !important;
     }
     .matrix-day-today {
-      background: rgba(109, 93, 252, 0.18) !important;
-      color: #c4b5fd !important;
+      background: rgba(248, 94, 0, 0.18) !important;
+      color: #F85E00 !important;
     }
     .matrix-cell {
       min-width: 56px;
@@ -1114,9 +1126,9 @@
 
     <div class="login-card">
       <div class="login-brand">
-        <div class="brand-mark">k</div>
+        <img src="header.png" alt="Logo karajo." class="brand-mark" />
         <div>
-          <div class="login-brand-text">karajo<span class="login-brand-dot">.</span></div>
+          <div class="login-brand-text">karajo.<span class="login-brand-dot">.</span></div>
           <div style="font-size:12px;color:var(--text-muted);">Koordinasi Kerja, Kalender &amp; Kehadiran Tim</div>
         </div>
       </div>
@@ -1147,7 +1159,7 @@
     <aside id="sidebar" class="sidebar" aria-label="Navigasi Utama">
       <div class="sidebar-header">
         <div class="brand">
-          <div class="brand-mark">k</div>
+          <img src="header.png" alt="Logo karajo" class="brand-mark" />
           <span>karajo<span class="brand-dot">.</span></span>
         </div>
         <span class="demo-tag" id="sidebarScopeLabel">Lingkup: Tim</span>
@@ -1362,9 +1374,9 @@
         { id: 'WFO', full: 'Work From Office', desc: 'Hadir fisik di kantor' },
         { id: 'WFH', full: 'Work From Home', desc: 'Bekerja dari rumah' },
         { id: 'DL', full: 'Dinas Luar', desc: 'Penugasan / liputan luar kantor' },
-        { id: 'WFB', full: 'Work From Ibu Hamil', desc: 'WFH khusus ibu hamil / menyusui' },
+        { id: 'WFB', full: 'Work From Home untuk Ibu Hamil', desc: 'WFH khusus ibu hamil / menyusui' },
         { id: 'Cuti', full: 'Cuti', desc: 'Sedang mengambil cuti' },
-        { id: 'LP', full: 'Libur Pengganti', desc: 'Lepas piket / istirahat tugas' }
+        { id: 'LP', full: 'Libur Pengganti', desc: 'Lepas piket / Libur Pengganti' }
       ];
 
       var HOLIDAYS_2026 = {
@@ -3324,9 +3336,9 @@
                   '<option value="Cuti">Cuti</option>' +
                   '<option value="WFH">WFH — Work From Home</option>' +
                   '<option value="DL">DL — Dinas Luar</option>' +
-                  '<option value="WFB">WFB — Work From Base</option>' +
+                  '<option value="WFB">WFB — Work From Home untuk Ibu Hamil</option>' +
                   '<option value="WFO">WFO — Work From Office</option>' +
-                  '<option value="LP">LP — Lepas Piket</option>' +
+                  '<option value="LP">LP — Libur Pengganti</option>' +
                 '</select>' +
               '</div>' +
               '<div class="plan-field">' +
