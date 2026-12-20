@@ -294,6 +294,8 @@
     .pres-WFB { background: var(--pres-wfb-bg); color: var(--pres-wfb); }
     .pres-Cuti { background: var(--pres-cuti-bg); color: var(--pres-cuti); }
     .pres-LP { background: var(--pres-lp-bg); color: var(--pres-lp); }
+    .pres-OFF { background: #f1f5f9; color: #64748b; }
+    .pres-CUTI { background: var(--pres-cuti-bg); color: var(--pres-cuti); }
 
     .avatar {
       width: 28px;
@@ -1360,9 +1362,9 @@
         { id: 'WFO', full: 'Work From Office', desc: 'Hadir fisik di kantor' },
         { id: 'WFH', full: 'Work From Home', desc: 'Bekerja dari rumah' },
         { id: 'DL', full: 'Dinas Luar', desc: 'Penugasan / liputan luar kantor' },
-        { id: 'WFB', full: 'Work From Home untuk Ibu Hamil', desc: 'WFH khusus ibu hamil / menyusui' },
+        { id: 'WFB', full: 'Work From Ibu Hamil', desc: 'WFH khusus ibu hamil / menyusui' },
         { id: 'Cuti', full: 'Cuti', desc: 'Sedang mengambil cuti' },
-        { id: 'LP', full: 'Libur Pengganti', desc: 'Libur Pengganti / Lepas Piket' }
+        { id: 'LP', full: 'Libur Pengganti', desc: 'Lepas piket / istirahat tugas' }
       ];
 
       var HOLIDAYS_2026 = {
@@ -3721,13 +3723,21 @@
         document.getElementById('mobileProfileAvatarWrap').innerHTML = V.renderAvatar(me, false);
         document.getElementById('mobileProfileName').textContent = me.name.split(' ')[0];
 
+        var todayObj = new Date();
+        var todayYmd = (typeof toYmd_ === 'function') ? toYmd_(todayObj) : S.getTodayIso();
+        var todayStatus = (typeof resolveCellStatus_ === 'function')
+          ? resolveCellStatus_(me, todayYmd, todayObj)
+          : me.presence;
+        var cleanStatus = String(todayStatus || 'OFF').trim().toUpperCase();
+        var displayLabel = cleanStatus === 'CUTI' ? 'Cuti' : cleanStatus;
+
         var sidePresBtn = document.getElementById('btnQuickPresenceSidebar');
-        sidePresBtn.className = 'presence-pill-btn pres-' + S.esc(me.presence);
-        sidePresBtn.textContent = me.presence;
+        sidePresBtn.className = 'presence-pill-btn pres-' + S.esc(cleanStatus);
+        sidePresBtn.textContent = displayLabel;
 
         var hdrPresBtn = document.getElementById('btnQuickPresenceHeader');
-        hdrPresBtn.className = 'presence-header-pill pres-' + S.esc(me.presence);
-        document.getElementById('headerPresenceText').textContent = me.presence;
+        hdrPresBtn.className = 'presence-header-pill pres-' + S.esc(cleanStatus);
+        document.getElementById('headerPresenceText').textContent = displayLabel;
       }
 
       function renderMain() {
@@ -5441,6 +5451,54 @@
       fetchAttendanceOverrides();
       renderTeamPresenceMatrix();
     });
+
+    function syncHeaderPresenceBadge_() {
+      var btn = document.getElementById('btnQuickPresenceHeader');
+      var textEl = document.getElementById('headerPresenceText');
+      if (!btn || !textEl) return;
+
+      // Ambil user yang sedang login
+      var u = (window.KarajoStore && typeof window.KarajoStore.getCurrentUser === 'function')
+        ? window.KarajoStore.getCurrentUser()
+        : null;
+      if (!u || !u.name) return;
+
+      // Tanggal hari ini (YYYY-MM-DD)
+      var now = new Date();
+      var yyyy = now.getFullYear();
+      var mm = String(now.getMonth() + 1).padStart(2, '0');
+      var dd = String(now.getDate()).padStart(2, '0');
+      var todayStr = yyyy + '-' + mm + '-' + dd;
+
+      // Ambil status hari ini mengikuti logika Matriks / Beranda
+      var status = '';
+      if (typeof resolveUserStatusForDate_ === 'function') {
+        status = resolveUserStatusForDate_(u, todayStr);
+      } else {
+        // Fallback jika nama fungsi matriks berbeda
+        var day = now.getDay(); // 0 = Minggu, 6 = Sabtu
+        var key = u.name + '|' + todayStr;
+        if (window.attendanceOverridesState && window.attendanceOverridesState[key]) {
+          status = window.attendanceOverridesState[key];
+        } else if (day === 0 || day === 6) {
+          status = 'OFF';
+        } else {
+          status = u.presence || 'WFO';
+        }
+      }
+
+      // Rapikan teks status (huruf besar semua, misal: WFO, WFH, OFF, Cuti -> CUTI)
+      var cleanStatus = String(status || 'OFF').trim().toUpperCase();
+      if (cleanStatus === 'CUTI') {
+        textEl.textContent = 'Cuti';
+      } else {
+        textEl.textContent = cleanStatus;
+      }
+
+      // Ganti class pres-* agar warna & titik indikator mengikuti CSS bawaan
+      btn.className = 'presence-header-pill pres-' + cleanStatus;
+      btn.title = 'Status kehadiran hari ini (' + todayStr + '): ' + textEl.textContent + ' — klik untuk perbarui';
+    }
   </script>
 </body>
 </html>
