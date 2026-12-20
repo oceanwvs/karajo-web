@@ -27,9 +27,9 @@
       --text-secondary: #5e5249;
       --text-muted: #84776c;
 
-      --primary: #c25525;       /* Terracotta hangat, tidak menyala seperti #F85E00 */
-      --primary-hover: #a6461d;
-      --primary-soft: rgba(194, 85, 37, 0.12);
+      --primary: #e2581b;
+      --primary-hover: #c94810;
+      --primary-soft: rgba(241, 106, 36, 0.14);
 
       --status-unassigned: #64748b;
       --status-unassigned-bg: #f1f5f9;
@@ -176,8 +176,13 @@
     }
 
     [data-theme="dark"] .hero-welcome {
-      background: linear-gradient(125deg, #521d21 0%, #6b301f 55%, #464331 100%);
-      border: 1px solid #3d3530;
+      background:
+        radial-gradient(circle at 95% 5%, #e0911b 0%, rgba(224, 145, 27, 0) 52%),
+        radial-gradient(circle at 90% 95%, #c98657 0%, rgba(201, 134, 87, 0) 55%),
+        radial-gradient(circle at 12% 95%, #b8533b 0%, rgba(184, 83, 59, 0) 55%),
+        linear-gradient(135deg, #b8370c 0%, #c9551e 58%, #d4823d 100%);
+      border: 1px solid rgba(255, 183, 100, 0.18);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     [data-theme="dark"] .matrix-day-today {
@@ -515,7 +520,11 @@
     .card-subtitle { font-size: 12.5px; color: var(--text-muted); margin: 2px 0 0; }
     .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
     .hero-welcome {
-      background: linear-gradient(125deg, #6e2228 0%, #8f3b22 55%, #5c573c 100%);
+      background:
+        radial-gradient(circle at 95% 5%, #ffb703 0%, rgba(255, 183, 3, 0) 52%),
+        radial-gradient(circle at 90% 95%, #ffd98e 0%, rgba(255, 217, 142, 0) 58%),
+        radial-gradient(circle at 12% 95%, #f48c6b 0%, rgba(244, 140, 107, 0) 55%),
+        linear-gradient(135deg, #e2470b 0%, #f16a24 55%, #f79d4b 100%);
       color: #ffffff;
       border-radius: 20px;
       padding: 22px;
@@ -523,7 +532,14 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 18px;
-      box-shadow: 0 4px 16px rgba(44, 37, 32, 0.12);
+      box-shadow: 0 8px 24px rgba(226, 71, 11, 0.2);
+      text-shadow: 0 1px 4px rgba(120, 35, 5, 0.25);
+    }
+    .hero-welcome .hero-status-pill,
+    .hero-welcome .hero-progress-wrap {
+      background: rgba(125, 38, 10, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px);
     }
     .hero-top-row { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     .hero-greeting { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
