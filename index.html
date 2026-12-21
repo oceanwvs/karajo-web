@@ -231,9 +231,9 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--surface-muted);
@@ -546,6 +546,7 @@
     .kpi-tile.purple .kpi-val { color: var(--status-review); }
     .kpi-tile.green .kpi-val { color: var(--status-done); }
     .kpi-tile.coral .kpi-val { color: var(--status-cancel); }
+    .kpi-tile.amber .kpi-val { color: var(--status-notstarted); }
     .kpi-foot { font-size: 11.5px; color: var(--text-muted); }
     .home-split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: start; }
 
@@ -1077,6 +1078,20 @@
       cursor: default;
       opacity: 0.9;
     }
+    .matrix-cell-select:not(:disabled) {
+      padding-right: 12px;
+      background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                        linear-gradient(135deg, currentColor 50%, transparent 50%);
+      background-position: calc(100% - 7px) 50%, calc(100% - 4px) 50%;
+      background-size: 3px 3px, 3px 3px;
+      background-repeat: no-repeat;
+      transition: filter 0.14s ease, box-shadow 0.14s ease;
+    }
+    .matrix-cell-select:not(:disabled):hover,
+    .matrix-cell-select:not(:disabled):focus {
+      box-shadow: inset 0 0 0 1.5px var(--primary);
+      filter: brightness(1.06);
+    }
     .matrix-cell-select option {
       background: #161b2c;
       color: #f8fafc;
@@ -1138,7 +1153,7 @@
       <div class="login-brand">
         <img src="header.png" alt="Logo karajo." class="brand-mark" />
         <div>
-          <div class="login-brand-text">karajo.<span class="login-brand-dot">.</span></div>
+          <div class="login-brand-text">karajo<span class="login-brand-dot">.</span></div>
           <div style="font-size:12px;color:var(--text-muted);">Koordinasi Kerja, Kalender &amp; Kehadiran Tim</div>
         </div>
       </div>
@@ -2970,9 +2985,9 @@
               '</div>' +
             '</div>' +
             '<div class="kpi-quad">' +
-              '<button type="button" class="kpi-tile blue" data-jump-status="selesai"><span class="kpi-label">Selesai</span><span class="kpi-val">' + doneTasks.length + '</span><span class="kpi-foot">Pekerjaan tuntas</span></button>' +
-              '<button type="button" class="kpi-tile purple" data-jump-status="belum_mulai"><span class="kpi-label">Menunggu / Belum Mulai</span><span class="kpi-val">' + pendingCount + '</span><span class="kpi-foot">' + unassignedQueue.length + ' belum penunjukkan</span></button>' +
-              '<button type="button" class="kpi-tile green" data-jump-status="dikerjakan"><span class="kpi-label">Dikerjakan &amp; Review</span><span class="kpi-val">' + activeWorkCount + '</span><span class="kpi-foot">' + reviewQueue.length + ' menunggu review</span></button>' +
+              '<button type="button" class="kpi-tile green" data-jump-status="selesai"><span class="kpi-label">Selesai</span><span class="kpi-val">' + doneTasks.length + '</span><span class="kpi-foot">Pekerjaan tuntas</span></button>' +
+              '<button type="button" class="kpi-tile amber" data-jump-status="belum_mulai"><span class="kpi-label">Menunggu / Belum Mulai</span><span class="kpi-val">' + pendingCount + '</span><span class="kpi-foot">' + unassignedQueue.length + ' belum penunjukkan</span></button>' +
+              '<button type="button" class="kpi-tile blue" data-jump-status="dikerjakan"><span class="kpi-label">Dikerjakan &amp; Review</span><span class="kpi-val">' + activeWorkCount + '</span><span class="kpi-foot">' + reviewQueue.length + ' menunggu review</span></button>' +
               '<button type="button" class="kpi-tile coral" data-jump-status="batal"><span class="kpi-label">Dibatalkan</span><span class="kpi-val">' + cancelCount + '</span><span class="kpi-foot">Agenda/tugas batal</span></button>' +
             '</div>' +
           '</section>' +
@@ -3325,12 +3340,15 @@
               '<h3 class="plan-title">Rencana Kehadiran Mendatang</h3>' +
               '<p class="plan-subtitle">Jadwalkan status kehadiran untuk tanggal berikutnya (contoh: Cuti atau WFH pada 21–23 Des).</p>' +
             '</div>' +
-            '<div class="plan-filter-tabs">' +
-              '<button type="button" class="plan-tab active" data-plan-filter="all" onclick="setAttendancePlanFilter(\'all\')">Semua Tim</button>' +
-              '<button type="button" class="plan-tab" data-plan-filter="mine" onclick="setAttendancePlanFilter(\'mine\')">Rencana Saya</button>' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">' +
+              '<div class="plan-filter-tabs">' +
+                '<button type="button" class="plan-tab active" data-plan-filter="all" onclick="setAttendancePlanFilter(\'all\')">Semua Tim</button>' +
+                '<button type="button" class="plan-tab" data-plan-filter="mine" onclick="setAttendancePlanFilter(\'mine\')">Rencana Saya</button>' +
+              '</div>' +
+              '<button type="button" class="plan-btn-save" id="btnTogglePlanForm" onclick="toggleAttendancePlanForm()">+ Buat Rencana</button>' +
             '</div>' +
           '</div>' +
-          '<form id="attendancePlanForm" onsubmit="submitAttendancePlan(event)">' +
+          '<form id="attendancePlanForm" onsubmit="submitAttendancePlan(event)" style="margin-top:12px;" hidden>' +
             '<div class="plan-form-grid">' +
               '<div class="plan-field">' +
                 '<label for="planMember">Anggota</label>' +
@@ -3640,6 +3658,11 @@
           if (typeof onConfirm === 'function') onConfirm();
         };
       }
+
+      global.KarajoUI = {
+        showToast: showToast,
+        showConfirmDialog: showConfirmDialog
+      };
 
       function closeMobileDrawer() {
         document.getElementById('sidebar').classList.remove('open');
@@ -4506,13 +4529,17 @@
         var searchInp = document.getElementById('taskSearchInput');
         if (searchInp) {
           searchInp.addEventListener('input', function (e) {
-            uiState.taskFilters.search = e.target.value;
-            renderMain();
-            var nextInp = document.getElementById('taskSearchInput');
-            if (nextInp) {
-              nextInp.focus();
-              nextInp.setSelectionRange(nextInp.value.length, nextInp.value.length);
-            }
+            var val = e.target.value;
+            uiState.taskFilters.search = val;
+            clearTimeout(window.__karajoSearchTimer);
+            window.__karajoSearchTimer = setTimeout(function () {
+              renderMain();
+              var nextInp = document.getElementById('taskSearchInput');
+              if (nextInp) {
+                nextInp.focus();
+                nextInp.setSelectionRange(val.length, val.length);
+              }
+            }, 220);
           });
         }
         var fStatus = document.getElementById('filterStatus');
@@ -5027,6 +5054,27 @@
     var attendancePlansState = [];
     var attendancePlanFilter = 'all';
 
+    function toggleAttendancePlanForm() {
+      var form = document.getElementById('attendancePlanForm');
+      var btn = document.getElementById('btnTogglePlanForm');
+      if (!form || !btn) return;
+      var willShow = form.hidden;
+      form.hidden = !willShow;
+      btn.textContent = willShow ? '✕ Tutup Form' : '+ Buat Rencana';
+
+      if (willShow) {
+        var startEl = document.getElementById('planStartDate');
+        var endEl = document.getElementById('planEndDate');
+        if (startEl && endEl && !startEl.value) {
+          var today = new Date().toISOString().slice(0, 10);
+          startEl.min = today;
+          endEl.min = today;
+          startEl.value = today;
+          endEl.value = today;
+        }
+      }
+    }
+
     function getCurrentUserLabel_() {
       // Ganti sesuai variabel/objek user aktif di aplikasimu jika ada
       var nameEl = document.querySelector('#planMember');
@@ -5173,7 +5221,7 @@
 
       if (!userName || !startDate || !endDate) return;
       if (endDate < startDate) {
-        alert('Tanggal selesai tidak boleh lebih awal dari tanggal mulai.');
+        if (window.KarajoUI) window.KarajoUI.showToast('⚠️ Tanggal selesai tidak boleh lebih awal dari tanggal mulai.');
         return;
       }
 
@@ -5214,12 +5262,23 @@
     }
 
     function deleteAttendancePlan(id) {
-      if (!confirm('Hapus rencana kehadiran ini?')) return;
-      attendancePlansState = attendancePlansState.filter(function (p) { return p.id !== id; });
-      saveLocalPlans_(attendancePlansState);
-      renderAttendancePlans();
+      var doDelete = function () {
+        attendancePlansState = attendancePlansState.filter(function (p) { return p.id !== id; });
+        saveLocalPlans_(attendancePlansState);
+        renderAttendancePlans();
+        callPlanApi_('deleteAttendancePlan', { payload: { id: id } });
+        if (window.KarajoUI) window.KarajoUI.showToast('Rencana kehadiran dihapus.');
+      };
 
-      callPlanApi_('deleteAttendancePlan', { payload: { id: id } });
+      if (window.KarajoUI) {
+        window.KarajoUI.showConfirmDialog(
+          'Hapus Rencana Kehadiran',
+          'Apakah Anda yakin ingin menghapus rencana kehadiran ini?',
+          doDelete
+        );
+      } else {
+        doDelete();
+      }
     }
 
     document.addEventListener('DOMContentLoaded', function () {
